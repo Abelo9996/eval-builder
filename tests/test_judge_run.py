@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -107,10 +108,10 @@ def test_run_is_off_by_default(ready_workspace: Path, monkeypatch: pytest.Monkey
 
 
 def test_run_with_command_and_resume(ready_workspace: Path, tmp_path: Path) -> None:
-    script = tmp_path / "judge.py"
+    script = tmp_path / "fixture judge.py"
     script.write_text(ECHO_JUDGE)
     judge_plan(ready_workspace, trials=2)
-    cmd = f"{sys.executable} {script}"
+    cmd = shlex.join([sys.executable, str(script)])
     log = judge_run(ready_workspace, {"j1": cmd}, enable=True)
     assert log["judges"]["j1"]["ok"] == 10 and log["judges"]["j1"]["errors"] == 0
     rows = [json.loads(x) for x in (ready_workspace / "judgments.jsonl").open()]
@@ -123,8 +124,8 @@ def test_run_with_command_and_resume(ready_workspace: Path, tmp_path: Path) -> N
 
 
 def test_run_reports_crashing_command(ready_workspace: Path, tmp_path: Path) -> None:
-    script = tmp_path / "crash.py"
+    script = tmp_path / "crashing judge.py"
     script.write_text("import sys; sys.stdin.readline(); sys.exit(1)\n")
     judge_plan(ready_workspace, trials=1)
-    log = judge_run(ready_workspace, {"j1": f"{sys.executable} {script}"}, enable=True)
+    log = judge_run(ready_workspace, {"j1": shlex.join([sys.executable, str(script)])}, enable=True)
     assert log["judges"]["j1"]["errors"] == 1
