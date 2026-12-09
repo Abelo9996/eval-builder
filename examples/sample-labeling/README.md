@@ -40,6 +40,14 @@ numbers below as a demonstration of the flow, not as ground truth about these ju
 6. `label import`: 24 imported, 0 rejected; labels fail 18, pass 6.
 7. `judge-check` with the labels ([`evalset/report.md`](evalset/report.md)):
 
+**Read the result on a phone.** Always predicting fail matches 18 of the 24 [recorded labels](evalset/labels.jsonl). Compare each judge with that 75% baseline:
+
+- Qwen at temperature 0 matched 18/24. Repeating the same verdict consistently still only tied the baseline.
+- Qwen at temperature 0.8 matched 17/24, one fewer than the baseline.
+- Llama matched 13/24. It also changed its verdict across repeats on 22 of the 47 cases.
+
+The [judge report](evalset/report.md#judge-reliability) includes the intervals and verdicts. The labels came from the developer's labeling process described above.
+
 | judge | verdict | flip rate | accuracy vs labels | kappa | padding helped |
 |---|---|---|---|---|---|
 | qwen2.5:7b-instruct, temp 0 | misaligned | 0% [0%, 8%] | 75% [55%, 88%] | 0.50 [0.15, 0.85] | 0% [0%, 8%] |
