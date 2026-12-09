@@ -38,8 +38,7 @@ card (svg): judgecheck/card.svg
 
 Each judge graded the same 20 human-labeled MT-Bench answer pairs: 5 times per pair, 5
 more with the two answers swapped, and 5 more with an irrelevant paragraph appended to
-one answer, so 220 calls per judge (0 errors, 0 unparseable outputs). Run on this Mac
-(Apple M4, 16 GB) at the default settings, one model at a time:
+one answer, so 220 calls per judge (0 errors, 0 unparseable outputs). Each model ran separately with default settings (Apple M4, 16 GB).
 
 | judge | verdict | coin-flip risk | flips on repeats | follows the first-shown answer | survives answer swap | agreement: accuracy / kappa |
 |---|---|---|---|---|---|---|
@@ -159,8 +158,7 @@ parallelize it?"."
 
 ## Example: real output
 
-Everything below comes from runs on this machine (Apple M4, 16 GB) that are committed
-in [`examples/mt-bench/`](examples/mt-bench/). The data is the LMSYS
+The [recorded runs](examples/mt-bench/) include the inputs and results for this example. The test system used an Apple M4 with 16 GB of memory. The data is the LMSYS
 [MT-Bench human judgments](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments)
 dataset (CC BY 4.0): 80 two-turn questions answered by 6 models, plus pairwise verdicts
 from expert human judges.
