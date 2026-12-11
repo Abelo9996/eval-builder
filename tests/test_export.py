@@ -53,6 +53,8 @@ def test_export_all_formats(ready_workspace: Path) -> None:
     assert len(rows) == n and all({"id", "input", "target", "metadata"} <= set(r) for r in rows)
     assert all(r["target"] for r in rows)
     ast.parse((out / "inspect" / "task.py").read_text())
+    assert f"from {ready_workspace}, run" in r["next"]
+    assert "inspect eval exports/inspect/task.py" in r["next"]
 
     # jsonl
     plain = [json.loads(x) for x in (out / "jsonl" / "cases.jsonl").open()]

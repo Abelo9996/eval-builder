@@ -613,5 +613,8 @@ def export(
             "`deepeval test run test_eval_builder.py`"
         )
     if "inspect" in formats:
-        nxt.append("Inspect AI: `inspect eval task.py --model <provider/model>`")
+        nxt.append(
+            f"Inspect AI: from {ws.root}, run "
+            "`inspect eval exports/inspect/task.py --model <provider/model>`"
+        )
     return {"exported": True, **manifest, "next": "; ".join(nxt) or "run report"}
