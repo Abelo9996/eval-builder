@@ -91,6 +91,23 @@ def test_inspect_multi_turn_input_is_message_list(ready_workspace: Path) -> None
     assert v["context"] == "user: first\n\nassistant: reply"
 
 
+def test_tool_result_keeps_its_trailing_blank_line(ready_workspace: Path) -> None:
+    from eval_builder.draft import CASES_HEADER
+    from eval_builder.io import write_yaml
+
+    doc = load_cases(ready_workspace)
+    result = "line one\nline two\n\n"
+    doc["cases"][0]["context"] = [{"role": "tool", "content": result}]
+    write_yaml(ready_workspace / "cases.yaml", doc, CASES_HEADER)
+    export(ready_workspace, ["promptfoo", "jsonl"])
+    out = ready_workspace / "exports"
+    cfg = yaml.safe_load((out / "promptfoo" / "promptfooconfig.yaml").read_text())
+    plain = json.loads((out / "jsonl" / "cases.jsonl").read_text().splitlines()[0])
+    assert cfg["tests"][0]["vars"]["context"] == f"tool: {result}"
+    assert [m["role"] for m in cfg["tests"][0]["vars"]["messages"]] == ["user"]
+    assert plain["context"][0]["content"] == result
+
+
 def _trust(ws: Path, judge: str) -> None:
     """Write a judge_check.json that marks `judge` trustworthy (export only reads verdicts)."""
     (ws / "judge_check.json").write_text(
