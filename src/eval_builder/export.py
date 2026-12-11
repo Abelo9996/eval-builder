@@ -489,7 +489,11 @@ def _export_inspect(cases: list[dict[str, Any]], crit: dict[str, str], out: Path
                 "id": c["id"],
                 "input": inp,
                 "target": target,
-                "metadata": {**_metadata(c), "observed_output": c.get("observed_output")},
+                "metadata": {
+                    **_metadata(c),
+                    "observed_output": c.get("observed_output"),
+                    "context_text": _context_text(c),
+                },
             }
         )
     data = out / "dataset.jsonl"

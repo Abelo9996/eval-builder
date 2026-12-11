@@ -99,13 +99,18 @@ def test_tool_result_keeps_its_trailing_blank_line(ready_workspace: Path) -> Non
     result = "line one\nline two\n\n"
     doc["cases"][0]["context"] = [{"role": "tool", "content": result}]
     write_yaml(ready_workspace / "cases.yaml", doc, CASES_HEADER)
-    export(ready_workspace, ["promptfoo", "jsonl"])
+    export(ready_workspace, ["promptfoo", "jsonl", "deepeval", "inspect"])
     out = ready_workspace / "exports"
     cfg = yaml.safe_load((out / "promptfoo" / "promptfooconfig.yaml").read_text())
     plain = json.loads((out / "jsonl" / "cases.jsonl").read_text().splitlines()[0])
     assert cfg["tests"][0]["vars"]["context"] == f"tool: {result}"
     assert [m["role"] for m in cfg["tests"][0]["vars"]["messages"]] == ["user"]
     assert plain["context"][0]["content"] == result
+    deepeval = json.loads((out / "deepeval" / "dataset.json").read_text())[0]
+    inspect = json.loads((out / "inspect" / "dataset.jsonl").read_text().splitlines()[0])
+    assert deepeval["context"] == [f"tool: {result}"]
+    assert inspect["metadata"]["context_text"] == f"tool: {result}"
+    assert [message["role"] for message in inspect["input"]] == ["user"]
 
 
 def _trust(ws: Path, judge: str) -> None:
