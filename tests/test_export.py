@@ -180,6 +180,13 @@ def test_promptfoo_grader_notes(ready_workspace: Path) -> None:
     assert any("does not ask for JSON" in n for n in r["notes"])
 
 
+def test_export_lists_a_requested_format_only_once(ready_workspace: Path) -> None:
+    result = export(ready_workspace, ["inspect", "jsonl", "inspect"])
+    assert result["formats"] == ["inspect", "jsonl"]
+    paths = [item["path"] for item in result["files"]]
+    assert len(paths) == len(set(paths))
+
+
 def test_export_unknown_format(ready_workspace: Path) -> None:
     import pytest
 
