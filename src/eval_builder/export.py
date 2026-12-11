@@ -512,6 +512,8 @@ def export(
     bad = [f for f in formats if f not in FORMATS]
     if bad:
         raise ValueError(f"unknown export format(s) {bad}; expected {', '.join(FORMATS)}")
+    if judge and not {"promptfoo", "deepeval"}.intersection(formats):
+        raise ValueError("--judge requires a Promptfoo or DeepEval export")
     check = validate(ws.root)
     if not check["valid"]:
         return {
