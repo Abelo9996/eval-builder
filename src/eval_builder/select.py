@@ -148,6 +148,9 @@ def select(
 ) -> dict[str, Any]:
     if n < 1:
         raise ValueError("n must be >= 1")
+    for flag, value in (("--failure-share", failure_share), ("--near-dup", near_dup_threshold)):
+        if not 0 <= value <= 1:
+            raise ValueError(f"{flag} must be between 0 and 1")
     if dedupe_on not in ("input", "input+output"):
         raise ValueError("dedupe_on must be 'input' or 'input+output'")
     ws = Workspace.at(workspace)

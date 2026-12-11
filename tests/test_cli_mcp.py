@@ -97,3 +97,9 @@ def test_mcp_judge_check_include_cases(ready_workspace: Path) -> None:
     text = json.dumps(res, default=str)
     assert '\\"majority\\": \\"pass\\"' in text or '"majority": "pass"' in text
     assert "flip_rate_ci95" in text
+
+
+def test_cli_selection_rejects_out_of_range_fractions(tmp_path, capsys):
+    for flag, value in (("--failure-share", "30"), ("--near-dup", "nan"), ("--near-dup", "inf")):
+        assert main(["select", "--workspace", str(tmp_path), flag, value]) == 2
+        assert f"{flag} must be between 0 and 1" in capsys.readouterr().err
