@@ -508,7 +508,7 @@ def export(
     workspace: str | Path, formats: list[str] | None = None, judge: str | None = None
 ) -> dict[str, Any]:
     ws = Workspace.at(workspace)
-    formats = formats or list(FORMATS)
+    formats = list(dict.fromkeys(formats or FORMATS))
     bad = [f for f in formats if f not in FORMATS]
     if bad:
         raise ValueError(f"unknown export format(s) {bad}; expected {', '.join(FORMATS)}")
