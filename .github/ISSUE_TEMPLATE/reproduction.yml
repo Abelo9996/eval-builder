@@ -1,0 +1,17 @@
+name: "Report a judge or dataset discrepancy"
+description: "Include the judge identifier, example ID and the two decisions you compared. Omit private conversation data."
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input and steps
+      description: "Include the judge identifier, example ID and the two decisions you compared. Omit private conversation data."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed result
+      description: Include the project version or commit you used.
+    validations:
+      required: true
