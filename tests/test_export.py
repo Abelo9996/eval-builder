@@ -4,6 +4,7 @@ import ast
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 
 from eval_builder.draft import load_cases, update_case
@@ -194,3 +195,9 @@ def test_export_unknown_format(ready_workspace: Path) -> None:
 
     with pytest.raises(ValueError):
         export(ready_workspace, ["csv"])
+
+
+def test_requested_judge_requires_a_compatible_export(ready_workspace: Path) -> None:
+    with pytest.raises(ValueError, match="--judge requires a Promptfoo or DeepEval export"):
+        export(ready_workspace, formats=["jsonl", "inspect"], judge="chosen-judge")
+    assert not (ready_workspace / "exports" / "manifest.json").exists()
