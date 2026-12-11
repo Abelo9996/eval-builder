@@ -603,8 +603,9 @@ def export(
     nxt = []
     if "promptfoo" in formats:
         nxt.append(
-            f"promptfoo: replace the echo provider in {ws.exports / 'promptfoo'}/"
-            "promptfooconfig.yaml with your app, then `npx promptfoo@latest eval`"
+            f"promptfoo: open {ws.root}, replace the echo provider in "
+            "`exports/promptfoo/promptfooconfig.yaml` with your app, then run "
+            "`npx promptfoo@latest eval --config exports/promptfoo/promptfooconfig.yaml`"
         )
     if "deepeval" in formats:
         nxt.append(

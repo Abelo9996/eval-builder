@@ -32,6 +32,8 @@ def test_export_all_formats(ready_workspace: Path) -> None:
     assert cfg["prompts"] == ["{{ messages | dump }}"] and cfg["providers"] == ["echo"]
     assert "defaultTest" not in cfg  # no judge passed, so no grader is wired in
     assert len(cfg["tests"]) == n
+    assert f"open {ready_workspace}" in r["next"]
+    assert "eval --config exports/promptfoo/promptfooconfig.yaml" in r["next"]
     t0 = cfg["tests"][0]
     assert t0["assert"][0]["type"] == "llm-rubric" and "Criteria:" in t0["assert"][0]["value"]
     assert t0["vars"]["input"] and t0["metadata"]["case_id"].startswith("case-")
