@@ -98,6 +98,7 @@ def test_tool_result_keeps_its_trailing_blank_line(ready_workspace: Path) -> Non
     doc = load_cases(ready_workspace)
     result = "line one\nline two\n\n"
     doc["cases"][0]["context"] = [{"role": "tool", "content": result}]
+    doc["cases"][0]["reference_output"] = "Reviewed answer"
     write_yaml(ready_workspace / "cases.yaml", doc, CASES_HEADER)
     export(ready_workspace, ["promptfoo", "jsonl", "deepeval", "inspect"])
     out = ready_workspace / "exports"
@@ -110,6 +111,7 @@ def test_tool_result_keeps_its_trailing_blank_line(ready_workspace: Path) -> Non
     inspect = json.loads((out / "inspect" / "dataset.jsonl").read_text().splitlines()[0])
     assert deepeval["context"] == [f"tool: {result}"]
     assert inspect["metadata"]["context_text"] == f"tool: {result}"
+    assert inspect["metadata"]["reference_output"] == "Reviewed answer"
     assert [message["role"] for message in inspect["input"]] == ["user"]
 
 

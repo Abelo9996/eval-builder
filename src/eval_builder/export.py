@@ -492,6 +492,7 @@ def _export_inspect(cases: list[dict[str, Any]], crit: dict[str, str], out: Path
                 "metadata": {
                     **_metadata(c),
                     "observed_output": c.get("observed_output"),
+                    "reference_output": c.get("reference_output"),
                     "context_text": _context_text(c),
                 },
             }
