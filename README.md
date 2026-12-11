@@ -1,7 +1,8 @@
 # eval-builder
 
-**Is your LLM judge a coin flip?** One command tests it for position bias, flip-flopping
-and padding bias, with no labels, then turns your real logs into an eval suite.
+LLM evaluation toolkit for agent builders. Compare judge decisions across answer order and repeats, then turn conversation logs into replayable tests.
+
+<img src="docs/judge-card.svg" alt="Judge reliability card for ollama:llama3.2:3b: coin flip risk HIGH, flips on 55% of identical repeats, follows the first-shown answer 64% of the time" width="640">
 
 ```sh
 uvx eval-builder judge-check ollama:llama3.2:3b
@@ -32,7 +33,6 @@ card (svg): judgecheck/card.svg
 
 …and a 1200×630 reliability card you can post:
 
-<img src="docs/judge-card.svg" alt="Judge reliability card for ollama:llama3.2:3b: coin flip risk HIGH, flips on 55% of identical repeats, follows the first-shown answer 64% of the time" width="640">
 
 ### Three local judges on the bundled sample
 
