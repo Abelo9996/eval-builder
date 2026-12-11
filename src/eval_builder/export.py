@@ -68,7 +68,9 @@ provider (https://www.promptfoo.dev/docs/providers/). `echo` only returns the pr
 with it checks the plumbing, not your app.
 The prompt is the whole conversation as a JSON list of chat messages (vars.messages), which
 chat providers such as openai:chat or ollama:chat accept as is. If your provider takes plain
-text, use {{input}} (the latest user message) and {{context}} (the earlier turns) instead."""
+text, use {{input}} (the latest user message) and {{context}} (the earlier turns) instead.
+Tool results remain in vars.context and the JSONL context, which preserve the tool text.
+vars.messages includes system, user and assistant turns; it does not emit native tool messages."""
 
 PROMPTFOO_NO_GRADER = """No grader is wired in: llm-rubric uses promptfoo's default grader, which
 sees only the output and the rubric. To grade with a judge you checked, give it a `provider`
