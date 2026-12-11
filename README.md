@@ -2,7 +2,12 @@
 
 LLM evaluation toolkit for agent builders. Compare judge decisions across answer order and repeats, then turn conversation logs into replayable tests.
 
-<img src="docs/judge-card.svg" alt="Judge reliability card for ollama:llama3.2:3b: coin flip risk HIGH, flips on 55% of identical repeats, follows the first-shown answer 64% of the time" width="640">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/recorded-result.png">
+  <img src="docs/workflow.gif" alt="Recorded MT-Bench results compare repeat stability and answer-order sensitivity for Llama and Qwen." width="880">
+</picture>
+
+[MT-Bench results and model intervals](examples/mt-bench/judges/report.md) · [Original one-model card](docs/judge-card.svg) · [Download the interactive view](docs/recorded-result.html).
 
 ```sh
 uvx eval-builder judge-check ollama:llama3.2:3b
